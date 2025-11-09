@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disability Data - Ghana Statistical Services</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .disability-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .disability-header .container {
+            position: relative;
+            z-index: 2;
+        }
+        .disability-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .disability-header .lead {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        .data-card {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        .data-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        .data-card .card-body {
+            padding: 2rem;
+        }
+        .data-card i {
+            transition: transform 0.3s ease;
+        }
+        .data-card:hover i {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .chart-container {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c);
+        }
+        .chart-container h5 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .chart-container canvas {
+            height: 350px !important;
+        }
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 60px;
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .loading-spinner .spinner-border {
+            width: 4rem;
+            height: 4rem;
+            border-width: 0.4rem;
+        }
+        .error-message {
+            display: none;
+            background: linear-gradient(145deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #dc3545;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.2);
+        }
+        .data-table {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .data-table .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-weight: 600;
+        }
+        .filter-section {
+            background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .filter-section h4 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .form-select, .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+            padding: 12px 15px;
+        }
+        .form-select:focus, .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn {
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            border: none;
+        }
+        .btn-outline-primary {
+            border: 2px solid #667eea;
+            color: #667eea;
+            background: transparent;
+        }
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        .table th {
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+        .table td {
+            border-top: 1px solid #e9ecef;
+            vertical-align: middle;
+            padding: 15px 12px;
+        }
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(102, 126, 234, 0.05);
+        }
+        .table-hover tbody tr:hover {
+            background-color: rgba(102, 126, 234, 0.1);
+            transform: scale(1.01);
+            transition: all 0.2s ease;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .animate-counter {
+            animation: countUp 2s ease-out;
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease-out;
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .slide-in-right {
+            animation: slideInRight 0.6s ease-out;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .export-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+            border: none !important;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+            transition: all 0.3s ease;
+        }
+        .export-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.6);
+            background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="assets/images/GSS-logo.png" alt="GSS Logo" class="logo" height="60">
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="population-data.html">Population Data</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="disability-data.html">Disability Data</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="data-download.html">Data Download</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="disability-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h1><i class="fas fa-universal-access me-3"></i>Disability Data</h1>
+                    <p class="lead">Difficulties in Performing Activities - PHC 2021 StatsBank</p>
+                    <p>Comprehensive disability statistics from the Ghana Statistical Service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h4><i class="fas fa-filter me-2"></i>Data Filters</h4>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label for="tableSelector" class="form-label">Data Table</label>
+                    <select class="form-select" id="tableSelector">
+                        <option value="disability">Disability Data</option>
+                        <option value="districts_2000">Districts 2000</option>
+                        <option value="districts_2010">Districts 2010</option>
+                        <option value="districts_2021">Districts 2021</option>
+                        <option value="localities_2000">Localities 2000</option>
+                        <option value="localities_2010">Localities 2010</option>
+                        <option value="localities_2021">Localities 2021</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="regionFilter" class="form-label">Region</label>
+                    <select class="form-select" id="regionFilter">
+                        <option value="">All Regions</option>
+                        <option value="upper_west">Upper West</option>
+                        <option value="upper_east">Upper East</option>
+                        <option value="northern">Northern</option>
+                        <option value="ashanti">Ashanti</option>
+                        <option value="greater_accra">Greater Accra</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3" id="disabilityTypeFilter">
+                    <label for="disabilityType" class="form-label">Disability Type</label>
+                    <select class="form-select" id="disabilityType">
+                        <option value="">All Types</option>
+                        <option value="seeing">Seeing</option>
+                        <option value="hearing">Hearing</option>
+                        <option value="walking">Walking</option>
+                        <option value="remembering">Remembering</option>
+                        <option value="self_care">Self Care</option>
+                        <option value="communicating">Communicating</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3" id="ageGroupFilter">
+                    <label for="ageGroup" class="form-label">Age Group</label>
+                    <select class="form-select" id="ageGroup">
+                        <option value="">All Ages</option>
+                        <option value="0-14">0-14 years</option>
+                        <option value="15-64">15-64 years</option>
+                        <option value="65+">65+ years</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3" id="genderFilter">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select class="form-select" id="gender">
+                        <option value="">Both</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3" id="districtFilter" style="display: none;">
+                    <label for="district" class="form-label">District</label>
+                    <select class="form-select" id="district">
+                        <option value="">All Districts</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <button class="btn btn-primary" id="fetchDataBtn">
+                        <i class="fas fa-sync-alt me-2"></i>Fetch Data
+                    </button>
+                    <button class="btn btn-secondary ms-2" id="resetFiltersBtn">
+                        <i class="fas fa-undo me-2"></i>Reset Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <h5 class="mt-4 text-primary">Fetching Disability Data</h5>
+            <p class="text-muted">Connecting to Ghana Statistical Service API...</p>
+            <div class="progress mt-3" style="height: 6px; width: 200px; margin: 0 auto;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%"></div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span id="errorText">Unable to fetch data. Please try again later.</span>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row mb-5" id="summaryCards">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="data-card card fade-in">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h3 class="card-title stat-number animate-counter" id="totalPopulation">-</h3>
+                        <p class="card-text text-muted font-weight-bold">Total Population</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="data-card card fade-in" style="animation-delay: 0.1s">
+                    <div class="card-body text-center">
+                        <i class="fas fa-universal-access fa-3x text-warning mb-3"></i>
+                        <h3 class="card-title stat-number animate-counter" id="disabledPopulation">-</h3>
+                        <p class="card-text text-muted font-weight-bold">With Disabilities</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="data-card card fade-in" style="animation-delay: 0.2s">
+                    <div class="card-body text-center">
+                        <i class="fas fa-percentage fa-3x text-success mb-3"></i>
+                        <h3 class="card-title stat-number animate-counter" id="disabilityRate">-</h3>
+                        <p class="card-text text-muted font-weight-bold">Disability Rate (%)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="data-card card fade-in" style="animation-delay: 0.3s">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                        <h3 class="card-title stat-number animate-counter" id="mostCommon">-</h3>
+                        <p class="card-text text-muted font-weight-bold">Most Common Type</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container slide-in-left">
+                    <h5><i class="fas fa-chart-pie me-2 text-primary"></i>Disability Types Distribution</h5>
+                    <canvas id="disabilityTypesChart" width="400" height="350"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container slide-in-right">
+                    <h5><i class="fas fa-chart-bar me-2 text-success"></i>Disability by Age Group</h5>
+                    <canvas id="ageGroupChart" width="400" height="350"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container slide-in-left" style="animation-delay: 0.2s">
+                    <h5><i class="fas fa-venus-mars me-2 text-info"></i>Gender Distribution</h5>
+                    <canvas id="genderChart" width="400" height="350"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container slide-in-right" style="animation-delay: 0.2s">
+                    <h5><i class="fas fa-map-marked-alt me-2 text-warning"></i>Regional Distribution</h5>
+                    <canvas id="regionalChart" width="400" height="350"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="data-table">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-table me-2"></i>Detailed Disability Data</h5>
+                    <div class="float-end">
+                        <button class="btn btn-success btn-lg shadow-lg export-btn" id="exportBtn">
+                            <i class="fas fa-download me-2"></i>Export Data to CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="disabilityTable">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Region</th>
+                                    <th>Disability Type</th>
+                                    <th>Age Group</th>
+                                    <th>Male</th>
+                                    <th>Female</th>
+                                    <th>Total</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">
+                                        <i class="fas fa-info-circle me-2"></i>Click "Fetch Data" to load disability statistics
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 Ghana Statistical Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Data Source: PHC 2021 StatsBank</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/disability-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Population Data - Ghana Statistical Services Upper West</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/population-styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="assets/images/GSS-logo.png" alt="GSS Logo" height="60">
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="population-data.html">Population Data</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="data-download.html">Filter Data</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-panel.html">Admin Panel</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <h1 class="hero-title">Population Data Portal</h1>
+                        <p class="hero-subtitle">Comprehensive demographic data for the Upper West Region</p>
+                        <p class="hero-description">
+                            Access detailed population statistics, demographic trends, and census data 
+                            for localities and districts across the Upper West Region of Ghana.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section py-4 bg-light">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h5 class="text-center mb-4">Search Population Data</h5>
+                        
+                        <div class="row g-4">
+                            <!-- Locality Search Form -->
+                            <div class="col-md-6">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title mb-3">
+                                            <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                                            Search by Locality
+                                        </h6>
+                                        
+                                        <form id="localityForm" class="search-form">
+                                            <div class="mb-3">
+                                                <label for="localityYear" class="form-label">Census Year</label>
+                                                <select class="form-select" id="localityYear">
+                                                    <option value="2021">2021 Census</option>
+                                                    <option value="2010">2010 Census</option>
+                                                    <option value="2000">2000 Census</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="localityInput" class="form-label">Locality Name</label>
+                                                <div class="search-container position-relative">
+                                                    <input 
+                                                        type="text" 
+                                                        class="form-control" 
+                                                        id="localityInput" 
+                                                        placeholder="Type locality name..."
+                                                        autocomplete="off"
+                                                    >
+                                                    <div id="localitySuggestions" class="suggestions-dropdown"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <button class="btn btn-primary w-100" type="submit">
+                                                <i class="fas fa-search me-1"></i> Search Locality
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- District Search Form -->
+                            <div class="col-md-6">
+                                <div class="card shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title mb-3">
+                                            <i class="fas fa-city me-2 text-success"></i>
+                                            Search by District
+                                        </h6>
+                                        
+                                        <form id="districtForm" class="search-form">
+                                            <div class="mb-3">
+                                                <label for="districtYear" class="form-label">Census Year</label>
+                                                <select class="form-select" id="districtYear">
+                                                    <option value="2021">2021 Census</option>
+                                                    <option value="2010">2010 Census</option>
+                                                    <option value="2000">2000 Census</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="districtInput" class="form-label">District Name</label>
+                                                <div class="search-container position-relative">
+                                                    <input 
+                                                        type="text" 
+                                                        class="form-control" 
+                                                        id="districtInput" 
+                                                        list="districtDatalist"
+                                                        placeholder="Loading districts..."
+                                                        autocomplete="off"
+                                                    >
+                                                    <datalist id="districtDatalist">
+                                                        <!-- Options will be populated by JavaScript -->
+                                                    </datalist>
+                                                    <div id="districtSuggestions" class="suggestions-dropdown"></div>
+                                                </div>
+                                            </div>
+                                            
+                                            <button class="btn btn-success w-100" type="submit">
+                                                <i class="fas fa-search me-1"></i> Search District
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="py-4 d-none">
+            <div class="container">
+                <!-- Summary Cards -->
+                <div id="summaryCards" class="row mb-4">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                
+                <!-- Charts -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Population by Gender</h5>
+                            </div>
+                            <div class="card-body" style="height: 400px;">
+                                <canvas id="genderChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Household Statistics</h5>
+                            </div>
+                            <div class="card-body" style="height: 400px;">
+                                <canvas id="householdChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Data Table -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-table me-2"></i>Population Data</h5>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-success btn-lg me-2" id="exportExcel">
+                                <i class="fas fa-file-excel me-2"></i> Export Excel
+                            </button>
+                            <button type="button" class="btn btn-danger btn-lg me-2" id="exportPDF">
+                                <i class="fas fa-file-pdf me-2"></i> Export PDF
+                            </button>
+                            <button type="button" class="btn btn-info btn-lg" id="exportCSV">
+                                <i class="fas fa-file-csv me-2"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="dataTable" class="table table-hover table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>District</th>
+                                        <th>Male</th>
+                                        <th>Female</th>
+                                        <th>Total</th>
+                                        <th>Households</th>
+                                        <th>Male Heads</th>
+                                        <th>Female Heads</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-none" style="z-index: 9999;">
+            <div class="d-flex justify-content-center align-items-center h-100">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 Ghana Statistical Services. All rights reserved.<br>
+                       </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Upper West Regional Office</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <script src="assets/js/population-script-fixed.js"></script>
+</body>
+</html>

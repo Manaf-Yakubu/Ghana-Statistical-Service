@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghana Statistical Services - Upper West Region</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <img src="assets/images/GSS-logo.png" alt="GSS Logo" class="logo" height="60">
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="population-data.html">Population Data</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="disability-data.html">Disability Data</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="statsbank-dashboard.html">StatsBank Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#statistics">Statistics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="container">
+                <div class="row align-items-center justify-content-center min-vh-100">
+                    <div class="col-lg-10 text-center">
+                        <h1 class="hero-title">Ghana Statistical Services</h1>
+                        <h2 class="hero-subtitle">Upper West Region</h2>
+                        <p class="hero-description">
+                            Providing reliable statistical information for evidence-based decision making in the Upper West Region of Ghana.
+                        </p>
+                        <div class="hero-buttons">
+                            <div class="btn-group-lg" role="group" aria-label="Hero Buttons">
+                                <a href="#statistics" class="btn btn-primary">
+                                    <i class="fas fa-chart-bar me-2"></i>View Statistics
+                                </a>
+                                <div class="btn-group" role="group">
+                                    <button id="btnGroupDrop1" type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-database me-2"></i>Data Portals
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                                        <li><a class="dropdown-item" href="population-data.html">Population Data</a></li>
+                                        <li><a class="dropdown-item" href="disability-data.html">Disability Data</a></li>
+                                        <li><a class="dropdown-item" href="statsbank-dashboard.html">StatsBank Dashboard</a></li>
+                                        <li><a class="dropdown-item" href="data-download.html">Filter & Download</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">About Ghana Statistical Services</h2>
+                    <p class="section-subtitle">Upper West Regional Office</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h3>Our History</h3>
+                        <p>
+                            The Ghana Statistical Service (GSS) was established in 1985 as the central statistical organization 
+                            for the Government of Ghana. The Upper West Regional Office serves as the primary source of 
+                            statistical information for the region, providing data for planning, policy formulation, and 
+                            development initiatives.
+                        </p>
+                        <p>
+                            Our regional office is committed to collecting, analyzing, and disseminating high-quality 
+                            statistical data that supports evidence-based decision making across all sectors in the 
+                            Upper West Region.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image">
+                        <img src="assets/images/GSS_bg.jpg" alt="Ghana Statistical Service" class="img-fluid rounded">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <div class="container my-5">
+        <div class="mission-vision-section p-5">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Mission & Vision</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="mission-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-bullseye mission-icon"></i>
+                                <h3 class="card-title">Our Mission</h3>
+                                <p class="card-text">
+                                    To provide quality statistical services for evidence-based decision making 
+                                    and development planning in the Upper West Region through the collection, 
+                                    analysis, and dissemination of reliable statistical information.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="vision-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-eye vision-icon"></i>
+                                <h3 class="card-title">Our Vision</h3>
+                                <p class="card-text">
+                                    To be the leading provider of statistical information in the Upper West Region, 
+                                    recognized for excellence, innovation, and commitment to supporting sustainable 
+                                    development through reliable data.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Our Services</h2>
+                    <p class="section-subtitle">Comprehensive statistical services for the Upper West Region</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-database service-icon"></i>
+                                <h4 class="card-title">Data Collection</h4>
+                                <p class="card-text">
+                                    Comprehensive data collection services including household surveys, 
+                                    business surveys, and specialized statistical studies.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-chart-line service-icon"></i>
+                                <h4 class="card-title">Data Analysis</h4>
+                                <p class="card-text">
+                                    Advanced statistical analysis and interpretation of collected data 
+                                    to provide meaningful insights and trends.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-users service-icon"></i>
+                                <h4 class="card-title">Census Services</h4>
+                                <p class="card-text">
+                                    Population and housing census coordination, training, and 
+                                    data processing for the Upper West Region.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-graduation-cap service-icon"></i>
+                                <h4 class="card-title">Training Programs</h4>
+                                <p class="card-text">
+                                    Capacity building and training programs for government officials, 
+                                    researchers, and data users.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-file-alt service-icon"></i>
+                                <h4 class="card-title">Research Support</h4>
+                                <p class="card-text">
+                                    Technical support and consultation for research projects 
+                                    requiring statistical expertise and data.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-share-alt service-icon"></i>
+                                <h4 class="card-title">Data Dissemination</h4>
+                                <p class="card-text">
+                                    Publication and distribution of statistical reports, 
+                                    bulletins, and data products to stakeholders.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Dashboard -->
+    <section id="statistics" class="section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Regional Statistics</h2>
+                    <p class="section-subtitle">Key indicators for the Upper West Region</p>
+                </div>
+            </div>
+            
+            <!-- Statistics Cards -->
+            <div class="row mb-5">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-users stat-icon"></i>
+                                <h3 class="stat-number" data-target="904695">0</h3>
+                                <p class="stat-label">Total Population</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-map-marker-alt stat-icon"></i>
+                                <h3 class="stat-number" data-target="11">0</h3>
+                                <p class="stat-label">Districts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-home stat-icon"></i>
+                                <h3 class="stat-number" data-target="156789">0</h3>
+                                <p class="stat-label">Households</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-percentage stat-icon"></i>
+                                <h3 class="stat-number" data-target="3.8">0</h3>
+                                <p class="stat-label">Growth Rate (%)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="chart-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Population by District</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="populationChart" width="400" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="chart-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Economic Indicators</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="economicChart" width="400" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Contact Us</h2>
+                    <p class="section-subtitle">Get in touch with the GSS Upper West Regional Office</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="contact-info">
+                        <h4>Office Information</h4>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address:</strong><br>
+                                GSS Upper West Regional Office<br>
+                                Wa, Upper West Region<br>
+                                Ghana <br>
+                                P.O Box 73
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                +233 39 123 4567<br>
+                                +233 39 123 4568
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                upperwest@gss.gov.gh<br>
+                                info.upperwest@gss.gov.gh
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Office Hours:</strong><br>
+                                Monday - Friday: 8:00 AM - 5:00 PM<br>
+                                Saturday: 9:00 AM - 1:00 PM
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="contact-form">
+                        <h4>Send us a Message</h4>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="First Name" name="first_name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Last Name" name="last_name" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="Email Address" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control" placeholder="Phone Number" name="phone_number">
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-control" name="subject" required>
+                                    <option value="">Select Subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="data">Data Request</option>
+                                    <option value="training">Training Programs</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="5" placeholder="Your Message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>Ghana Statistical Services</h5>
+                    <p>Upper West Regional Office</p>
+                    <p>Providing reliable statistical information for evidence-based decision making in the Upper West Region of Ghana.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#statistics">Statistics</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#services">Data Collection</a></li>
+                        <li><a href="#services">Statistical Analysis</a></li>
+                        <li><a href="#services">Census Services</a></li>
+                        <li><a href="#services">Training Programs</a></li>
+                        <li><a href="#services">Research Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt me-2"></i>Wa, Upper West Region, Ghana</p>
+                        <p><i class="fas fa-phone me-2"></i>+233 39 123 4567</p>
+                        <p><i class="fas fa-envelope me-2"></i>upperwest@gss.gov.gh</p>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 Ghana Statistical Services. All rights reserved.<br>
+</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Government of Ghana</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
